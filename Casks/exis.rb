@@ -11,6 +11,12 @@ cask "exis" do
 
   app "EXIS.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/EXIS.app"],
+                   sudo: false
+  end
+
   zap trash: [
     "~/Library/Application Support/EXIS",
     "~/Library/Caches/com.exis.app",
