@@ -1,6 +1,6 @@
 cask "exis" do
-  version "2.2.0"
-  sha256 "468a535c781b5ab2ea4e1c752ff4ac0a339353831ec0bec9fbe2449cf88f0e5e"
+  version "2.3.0"
+  sha256 "141ac9e351732a7b938988072388cc5f382b1e3b6931bcd8e5b4ae8fd8425c8a"
 
   url "https://github.com/mduhanfindikci/exis/releases/download/v#{version}/EXIS-v#{version}-AppleSilicon.dmg"
   name "EXIS"
