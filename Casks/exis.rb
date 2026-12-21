@@ -11,12 +11,6 @@ cask "exis" do
 
   app "EXIS.app"
 
-  postflight_steps do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/EXIS.app"],
-                   sudo: false,
-                   must_succeed: false
-  end
 
   zap trash: [
     "~/Library/Application Support/EXIS",
@@ -28,7 +22,7 @@ cask "exis" do
 
   caveats <<~EOS
     EXIS is an independent, ad-hoc signed open-source build (not Apple notarized).
-    This Cask clears the macOS quarantine attribute after installation so EXIS opens directly.
+    Install with --no-quarantine (or run: xattr -dr com.apple.quarantine /Applications/EXIS.app) to open directly.
     Manual fan control remains optional and read-only until you install exis-fan-helper in-app.
     To remove the optional root fan helper before uninstalling, click "Remove Helper" inside EXIS or delete /Library/Application Support/EXIS.
   EOS
