@@ -22,7 +22,7 @@ cask "exis" do
 
   caveats <<~EOS
     EXIS is an independent, ad-hoc signed open-source build (not Apple notarized).
-    Install with --no-quarantine (or run: xattr -dr com.apple.quarantine /Applications/EXIS.app) to open directly.
+    To open directly on macOS, run: xattr -dr com.apple.quarantine /Applications/EXIS.app
     Manual fan control remains optional and read-only until you install exis-fan-helper in-app.
     To remove the optional root fan helper before uninstalling, click "Remove Helper" inside EXIS or delete /Library/Application Support/EXIS.
   EOS
