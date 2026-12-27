@@ -4,26 +4,30 @@ cask "exis" do
 
   url "https://github.com/mduhanfindikci/exis/releases/download/v#{version}/EXIS-v#{version}-AppleSilicon.dmg"
   name "EXIS"
-  desc "Unified Memory, Thermal & Local AI Control Center for Apple Silicon Macs"
+  desc "Zero-root local AI, unified memory, storage cleanup & system cockpit for Apple Silicon"
   homepage "https://github.com/mduhanfindikci/exis"
 
+  depends_on macos: ">= :ventura"
   depends_on arch: :arm64
 
   app "EXIS.app"
 
-
+  # Removes only EXIS-owned locations (ExisPaths). Never touches user AI models.
   zap trash: [
+    "~/.config/exis",
+    "~/.config/localai-guard",
+    "~/Library/Application Support/com.mduhanfindikci.exis",
     "~/Library/Application Support/EXIS",
     "~/Library/Caches/com.mduhanfindikci.exis",
+    "~/Library/Logs/EXIS",
     "~/Library/Preferences/com.mduhanfindikci.exis.plist",
-    "~/Library/Caches/com.exis.app",
-    "~/Library/Preferences/com.exis.app.plist",
+    "~/Library/LaunchAgents/com.mduhanfindikci.exis.plist",
   ]
 
   caveats <<~EOS
-    EXIS is an independent, ad-hoc signed open-source build (not Apple notarized).
-    To open directly on macOS, run: xattr -dr com.apple.quarantine /Applications/EXIS.app
-    Manual fan control remains optional and read-only until you install exis-fan-helper in-app.
-    To remove the optional root fan helper before uninstalling, click "Remove Helper" inside EXIS or delete /Library/Application Support/EXIS.
+    EXIS v#{version} runs 100% zero-root and offline by default (localhost / 127.0.0.1 only).
+    This build is ad-hoc signed (not Apple notarized). If macOS Gatekeeper blocks first launch:
+      xattr -dr com.apple.quarantine /Applications/EXIS.app
+    Your local AI models (~/.ollama, ~/.lmstudio, ~/.cache/huggingface) are never touched on uninstall.
   EOS
 end
